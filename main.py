@@ -5,7 +5,8 @@ import os
 load_dotenv()
 
 app = Flask(__name__, template_folder='static/templates')
-app.recret_key = os.environ["G_Maps_API"]
+
+app.secret_key = os.environ.get("G_Maps_API")
 
 @app.route("/api/health")
 def health():
@@ -14,6 +15,18 @@ def health():
 @app.route("/")
 def index():
     return render_template("index.html")
+
+@app.route("/contact_us")
+def contact_us():
+    return render_template("contact.html")
+
+@app.route("/menu")
+def menu():
+    return render_template("menu.html")
+
+@app.route("/reservations")
+def reservations():
+    return render_template("Reservations.html")
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

@@ -9,19 +9,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../css/style_for_Reservations.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_for_Reservations.css') }}">
 </head>
 <body>
 
     <header class="site-header">
-        <a href="index.html" class="logo-link">
-            <img class="Logo" src="../images/102363989_1187883361553641_4049097952817050424_n.jpg" alt="The Novel Espresso Bar logo">
+        <a href="{{ url_for('index') }}" class="logo-link">
+            <img class="Logo" src="{{ url_for('static', filename='images/' ~ firstname ~ 'Logo.jpg') }}" alt="The Novel Espresso Bar logo">
         </a>
         <nav class="nav-links">
-            <a href="index.html" class="Menu_Buttons">Home</a>
-            <a href="contact.html" class="Menu_Buttons">Contact Us</a>
-            <a href="menu.html" class="Menu_Buttons">Our Menu</a>
-            <a href="Reservations.html" class="Menu_Buttons">Reservations</a>
+            <a class="Menu_Buttons" href="{{ url_for('index') }}" class="Menu_Buttons">Home</a>
+            <a class="Menu_Buttons" href="{{ url_for('menu') }}">Our Menu</a>
+            <a class="Menu_Buttons" href="{{ url_for('reservations') }}">Reservations</a>
+            <a class="Menu_Buttons" href="{{ url_for('contact_us') }}">Contact</a>
     </header>
 
     <section class="reserve-hero">
@@ -32,7 +33,7 @@
             <p class="hero-subtitle">We can't wait to welcome you. Book your table and enjoy an exceptional coffee experience.</p>
         </div>
         <div class="reserve-hero-media">
-            <img src="../images/Reseervations.jpeg" alt="Cappuccino with latte art on a saucer">
+            <img src="{{ url_for('static', filename='images/' ~ firstname ~ 'Reseervations.jpeg') }}" alt="Cappuccino with latte art on a saucer">
         </div>
     </section>
 
@@ -178,15 +179,13 @@
             <div class="footer-cols">
                 <div class="footer-col">
                     <h4>Site Pages</h4>
-                    <a href="menu.html">Our menu</a>
-                    <a href="Reservations.html">Reserve your table</a>
-                    <a href="contact.html">Contact us</a>
+                    <a href="{{ url_for('menu') }}">Our Menu</a>
+                    <a href="{{ url_for('reservations') }}">Reservations</a>
+                    <a href="{{ url_for('contact_us') }}">Contact</a>
                 </div>
                 <div class="footer-col">
                     <h4>Support</h4>
-                    <a href="contact.html">Contact</a>
-                    <a href="#">Support</a>
-                    <a href="legal.html">Legal</a>
+                    <a href="{{ url_for('contact_us') }}">Contact</a>
                 </div>
             </div>
         </div>
