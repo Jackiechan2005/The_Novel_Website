@@ -223,6 +223,7 @@ img { display: block; max-width: 100%; }
     margin-top: 2.25rem;
     color: var(--muted);
 }
+
 .footer-social a {
     color: inherit;
     line-height: 0;
@@ -264,4 +265,11 @@ img { display: block; max-width: 100%; }
 
     .nav-links { gap: 1.1rem; }
     .Menu_Buttons { font-size: 14px; }
+}
+
+.Designed_By {
+    display: block;
+    width: fit-content;
+    margin: 2.25rem auto 0;
+    color: var(--muted);
 }
